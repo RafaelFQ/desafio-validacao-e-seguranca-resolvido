@@ -1,10 +1,11 @@
 package com.devsuperior.bds04.controllers;
 
-
 import com.devsuperior.bds04.dto.CityDTO;
 import com.devsuperior.bds04.services.CityService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,8 +25,9 @@ public class CityController {
       return service.findAll();
    }
 
+   @PreAuthorize("hasRole('ROLE_ADMIN')")
    @PostMapping
-   public ResponseEntity<CityDTO> insert(@RequestBody CityDTO dto) {
+   public ResponseEntity<CityDTO> insert(@Valid @RequestBody CityDTO dto) {
       CityDTO newDto = service.insert(dto);
       return ResponseEntity.status(HttpStatus.CREATED).body(newDto);
    }
